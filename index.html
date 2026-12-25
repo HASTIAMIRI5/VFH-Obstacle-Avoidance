@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Vector Field — VFH Obstacle Avoidance Lab</title>
+      <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310182d'/%3E%3Cpath d='M9 21v-6m7 6V8m7 13v-9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div>
+            <p class="eyebrow">Autonomous Navigation</p>
+            <h1>VECTOR FIELD</h1>
+          </div>
+        </div>
+        <div class="status" id="status">
+          <span class="status-dot"></span>
+          <span id="statusText">SIMULATION READY</span>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="panel controls">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Configuration</p>
+              <h2>VFH parameters</h2>
+            </div>
+            <button class="icon-button" id="resetParams" title="Reset parameters" aria-label="Reset parameters">↺</button>
+          </div>
+
+          <div class="control-list">
+            <label class="control">
+              <div class="control-label"><span>Sensor range</span><output id="rangeValue">180 px</output></div>
+              <input id="range" type="range" min="80" max="260" value="180" />
+            </label>
+            <label class="control">
+              <div class="control-label"><span>Safety radius</span><output id="safetyValue">38 px</output></div>
+              <input id="safety" type="range" min="24" max="70" value="38" />
+            </label>
+            <label class="control">
+              <div class="control-label"><span>Sector width</span><output id="sectorValue">12°</output></div>
+              <input id="sector" type="range" min="6" max="30" value="12" />
+            </label>
+            <label class="control">
+              <div class="control-label"><span>Robot speed</span><output id="speedValue">1.8</output></div>
+              <input id="speed" type="range" min="5" max="30" value="18" />
+            </label>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="tool-row">
+            <span class="tool-label">Arena tools</span>
+            <button class="tool active" id="obstacleTool" data-tool="obstacle"><span class="tool-icon circle"></span>Obstacle</button>
+            <button class="tool" id="goalTool" data-tool="goal"><span class="tool-icon target"></span>Goal</button>
+          </div>
+
+          <button class="clear-button" id="clearObstacles">
+            <span>×</span> Clear obstacles
+          </button>
+        </aside>
+
+        <section class="panel arena-panel">
+          <div class="arena-heading">
+            <div>
+              <p class="eyebrow">Live environment</p>
+              <h2>Navigation arena</h2>
+            </div>
+            <div class="arena-actions">
+              <button class="secondary-button" id="resetRun">Reset</button>
+              <button class="primary-button" id="runButton"><span id="runIcon">▶</span><span id="runText">Run simulation</span></button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" id="canvasWrap">
+            <canvas id="arena"></canvas>
+            <div class="canvas-badge"><span></span><b id="coordinateText">X 000 · Y 000</b></div>
+          </div>
+        </section>
+
+        <aside class="panel telemetry">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Field analysis</p>
+              <h2>Polar histogram</h2>
+            </div>
+            <span class="live-tag">LIVE</span>
+          </div>
+
+          <div class="histogram-wrap">
+            <canvas id="histogram"></canvas>
+          </div>
+
+          <div class="legend">
+            <span><i class="legend-safe"></i>Safe</span>
+            <span><i class="legend-risk"></i>Blocked</span>
+            <span><i class="legend-heading"></i>Heading</span>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="metric-grid">
+            <div class="metric">
+              <span>Distance</span>
+              <strong id="distanceMetric">—</strong>
+              <small>to goal</small>
+            </div>
+            <div class="metric">
+              <span>Heading</span>
+              <strong id="headingMetric">000°</strong>
+              <small>current</small>
+            </div>
+            <div class="metric">
+              <span>Clearance</span>
+              <strong id="clearanceMetric">—</strong>
+              <small>nearest</small>
+            </div>
+            <div class="metric">
+              <span>Elapsed</span>
+              <strong id="timeMetric">0.0s</strong>
+              <small>simulation</small>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="decision">
+            <span class="decision-label">SELECTED DIRECTION</span>
+            <div class="decision-value">
+              <span class="decision-arrow" id="decisionArrow">→</span>
+              <div><strong id="decisionText">Stand by</strong><small id="decisionSubtext">Start the simulation</small></div>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
